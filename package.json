@@ -6,7 +6,9 @@
         "start": "ng serve",
         "build": "ng build",
         "watch": "ng build --watch --configuration development",
-        "test": "ng test"
+        "test": "ng test",
+        "lint": "ng lint",
+        "lint:legacy": "tslint --project tsconfig.app.json"
     },
     "private": true,
     "dependencies": {
@@ -37,7 +39,8 @@
         "@ngxs/router-plugin": "^20.1.0",
         "@types/jasmine": "~4.0.0",
         "@types/node": "^12.11.1",
-        "codelyzer": "^6.0.2",
+        "angular-eslint": "20.7.0",
+        "eslint": "^9.39.1",
         "jasmine-core": "~4.3.0",
         "jasmine-spec-reporter": "~5.0.0",
         "karma": "~6.4.0",
@@ -46,6 +49,8 @@
         "karma-jasmine": "~5.1.0",
         "karma-jasmine-html-reporter": "~2.0.0",
         "karma-junit-reporter": "^2.0.1",
-        "typescript": "~5.9.3"
+        "tslint": "5.20.1",
+        "typescript": "~5.9.3",
+        "typescript-eslint": "8.46.4"
     }
 }

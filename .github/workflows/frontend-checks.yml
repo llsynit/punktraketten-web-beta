@@ -28,6 +28,10 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Verify migrated Angular rule
+        run: node tools/check-eslint-legacy.cjs
+      - name: Verify deprecated API warnings
+        run: node tools/check-eslint-deprecation.cjs
       - name: Run browser tests
         run: npx --no-install ng test digitala-ovningsbocker --watch=false --browsers=ChromeHeadlessCI
       - name: Build production app
