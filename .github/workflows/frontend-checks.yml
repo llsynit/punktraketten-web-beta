@@ -32,6 +32,8 @@ jobs:
         run: node tools/check-eslint-legacy.cjs
       - name: Verify deprecated API warnings
         run: node tools/check-eslint-deprecation.cjs
+      - name: Verify SockJS UUID compatibility
+        run: node tools/check-sockjs-uuid.cjs
       - name: Run browser tests
         run: npx --no-install ng test digitala-ovningsbocker --watch=false --browsers=ChromeHeadlessCI
       - name: Build production app
