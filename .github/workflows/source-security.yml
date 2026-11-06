@@ -1,0 +1,47 @@
+name: Source security checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SEMGREP_SEND_METRICS: 'off'
+      SEMGREP_ENABLE_VERSION_CHECK: '0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install fixed Semgrep Community Edition
+        run: |
+          python3 -m venv "$RUNNER_TEMP/semgrep-env"
+          "$RUNNER_TEMP/semgrep-env/bin/pip" install semgrep==1.183.0
+      - name: Test project rules
+        run: >-
+          "$RUNNER_TEMP/semgrep-env/bin/semgrep" scan
+          --test --config .semgrep/security.yml
+          --metrics off --disable-version-check --oss-only tests/semgrep/security.ts
+      - name: Scan app source
+        run: |
+          mkdir -p security-results
+          "$RUNNER_TEMP/semgrep-env/bin/semgrep" scan \
+            --config .semgrep/security.yml \
+            --metrics off --disable-version-check --oss-only \
+            --strict --error --json-output security-results/semgrep.json src
+      - name: Save source scan report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-security-report
+          path: security-results/
+          retention-days: 14
+          if-no-files-found: warn
