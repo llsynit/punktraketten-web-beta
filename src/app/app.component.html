@@ -1,0 +1,18 @@
+<main role="main" [class.show-navigation]="showNavigation$ | async">
+  <app-screen-resolution-message></app-screen-resolution-message>
+  <div class="desktop">
+    <app-back-button></app-back-button>
+    @if (rocketConfig$ | async; as rocketConfig) {
+      <div class="container-rocket">
+        <app-rocket [config]="rocketConfig"></app-rocket>
+      </div>
+    }
+    <app-flying-rocket></app-flying-rocket>
+    <focus-holder></focus-holder>
+    <router-outlet></router-outlet>
+    <div class="container-robot">
+      <app-robot [showShadow]="!(hideRobotShadow$ | async)"></app-robot>
+    </div>
+  </div>
+</main>
+<app-navigation></app-navigation>

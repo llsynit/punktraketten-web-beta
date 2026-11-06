@@ -1,0 +1,78 @@
+@use 'variables' as *;
+.switch {
+  position: relative;
+  display: inline-block;
+  line-height: 24px;
+  padding-left: 45px;
+  font-family: Poppins;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .slider {
+      background-color: $primary;
+
+      &:before {
+        background-color: $white;
+      }
+    }
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 24px;
+    border-radius: 24px;
+    background-color: $white;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
+
+    &:before {
+      position: absolute;
+      content: '';
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #959595;
+      -webkit-transition: 0.4s;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+  }
+
+  input:checked + .slider:before {
+    -webkit-transform: translateX(18px);
+    -ms-transform: translateX(18px);
+    transform: translateX(18px);
+  }
+}
+
+input {
+  &[type='text'] {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 4px solid $secondary-40;
+    font-size: 20px;
+    margin-bottom: 20px;
+    width: 100%;
+    font-family: "Poppins";
+  }
+
+  &:focus {
+    border-color: $secondary;
+    outline: none;
+  }
+}
+
+label:has(input[type="text"]) {
+  font-size: 22px;
+  font-weight: 600;
+  font-family: "Poppins";
+}
+

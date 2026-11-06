@@ -1,0 +1,9 @@
+<div class="rocket" [style.--rocket-rotation]="rotationValue">
+  <img src="assets/img/rosa-raket.svg" aria-hidden="true"/>
+  @if (!config.hasLanded) {
+    <div class="rocket-flame" [class.flying]="config.isFlying"></div>
+  }
+  @if (config.hasLanded) {
+    <div class="rocket-shadow"></div>
+  }
+</div>

@@ -1,0 +1,14 @@
+<li>
+  <a
+    class="btn-arrow btn-arrow-lg"
+    [class.btn-muted]="muted || navigationSound"
+    [href]="currentRoute + slug"
+    (click)="navigate($event, slug)"
+  >
+    <app-planet [color]="planetColor"></app-planet>
+    {{name}}
+    <div class="btn-arrow-icon">
+      <span class="far fa-arrow-right" aria-hidden="true"></span>
+    </div>
+  </a>
+</li>

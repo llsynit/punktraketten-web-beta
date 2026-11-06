@@ -1,0 +1,11 @@
+<button class="btn btn-arrow btn-arrow-lg btn-muted" (click)="toggleAudio()">
+  {{name}}
+  <div class="btn-arrow-icon">
+    @if (!isPlaying) {
+      <span class="fas fa-play" aria-hidden="true"></span>
+    }
+    @if (isPlaying) {
+      <span class="fas fa-pause" aria-hidden="true"></span>
+    }
+  </div>
+</button>

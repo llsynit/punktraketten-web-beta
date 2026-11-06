@@ -1,0 +1,33 @@
+<p
+  tabindex="0"
+  #answerControl
+  (click)="onSubmit($event)"
+  class="element-muted select-answer-container"
+  >
+  <ng-content></ng-content>
+  <span class="select-answer">
+    <span>&#10240;&#10240;&#10240;</span>
+    @for (option of textOptions; track $index; let i = $index) {
+      <span>
+        <span [attr.data-answer]="i" class="option-item">
+          <span class="exercise-braille">
+            @for (unicode of formattedUnicode(brailleOptions[i]); track $index) {
+              <span [innerHTML]="unicode" [attr.aria-hidden]="unicode === NUMBER_CHAR"></span>
+            }
+          </span>
+          <span class="exercise-characters">
+            @for (char of formattedQuestion(option); track $index) {
+              <span aria-hidden="true"  [innerHTML]="char"></span>
+            }
+          </span>
+        </span>
+        @for (space of optionSpaceArray; track $index) {
+          <span>&#10240;&#10240;</span>
+        }
+      </span>
+    }
+  </span>
+</p>
+<div class="selected-answer" aria-hidden="true">
+  <p>Marker svar: {{selectedAnswer}}</p>
+</div>

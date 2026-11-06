@@ -1,0 +1,25 @@
+@if (!loading) {
+  @if (error) {
+    <div class="text-center">
+      <p>{{ 'errors.contentLoadFailed' | translate }}</p>
+      <button class="btn btn-primary btn-sm" (click)="reloadPage()">
+        {{ 'actions.retryLoad' | translate }}
+      </button>
+    </div>
+  } @else {
+    <ul class="navigation-list">
+      <ng-content></ng-content>
+      @for (nav of items; track $index; let i = $index) {
+        <app-navigation-list-item
+          [name]="namePrefix + ' ' + nav.name"
+          [slug]="nav.slug"
+          [index]="i"
+          [navigationSound]="navigationSound"
+          [class.planet]="showPlanets"
+        ></app-navigation-list-item>
+      }
+    </ul>
+  }
+} @else {
+  <app-loading-spinner></app-loading-spinner>
+}

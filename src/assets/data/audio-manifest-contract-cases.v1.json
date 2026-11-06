@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "manifest": {
+        "schemaVersion": 1,
+        "resources": {}
+      },
+      "valid": true,
+      "lookups": [
+        {
+          "id": "unknown",
+          "language": "nb",
+          "status": "missing_variant",
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "different-filenames",
+      "manifest": {
+        "schemaVersion": 1,
+        "resources": {
+          "exercise.example": {
+            "nb": "/assets/audio/nb/oppgave-01.aac",
+            "sv": "/assets/audio/sv/uppgift-99.wav"
+          },
+          "swedish.only": {
+            "sv": "/assets/audio/sv/only.mp3"
+          }
+        }
+      },
+      "valid": true,
+      "lookups": [
+        {
+          "id": "exercise.example",
+          "language": "nb",
+          "status": "found",
+          "path": "/assets/audio/nb/oppgave-01.aac"
+        },
+        {
+          "id": "exercise.example",
+          "language": "sv",
+          "status": "found",
+          "path": "/assets/audio/sv/uppgift-99.wav"
+        },
+        {
+          "id": "swedish.only",
+          "language": "nb",
+          "status": "missing_variant",
+          "path": null
+        }
+      ]
+    },
+    {
+      "name": "bad-version",
+      "manifest": {
+        "schemaVersion": true,
+        "resources": {}
+      },
+      "valid": false
+    },
+    {
+      "name": "bad-root",
+      "manifest": {
+        "schemaVersion": 1,
+        "resources": {},
+        "extra": true
+      },
+      "valid": false
+    },
+    {
+      "name": "bad-language",
+      "manifest": {
+        "schemaVersion": 1,
+        "resources": {
+          "a": {
+            "en": "/assets/audio/a.wav"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "empty-variant",
+      "manifest": {
+        "schemaVersion": 1,
+        "resources": {
+          "a": {}
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "traversal",
+      "manifest": {
+        "schemaVersion": 1,
+        "resources": {
+          "a": {
+            "nb": "/assets/audio/../secret.wav"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "query",
+      "manifest": {
+        "schemaVersion": 1,
+        "resources": {
+          "a": {
+            "nb": "/assets/audio/a.wav?x=1"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "bad-id",
+      "manifest": {
+        "schemaVersion": 1,
+        "resources": {
+          "Bad ID": {
+            "nb": "/assets/audio/a.wav"
+          }
+        }
+      },
+      "valid": false
+    }
+  ]
+}

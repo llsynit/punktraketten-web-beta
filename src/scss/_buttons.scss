@@ -1,0 +1,273 @@
+@use 'variables' as *;
+@use 'sass:color';
+.btn {
+  font-family: 'Poppins';
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.42857143;
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 16px 32px;
+  border: 2px solid transparent;
+  border-radius: 100px;
+  cursor: pointer;
+  -ms-user-select: none;
+  user-select: none;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+  text-decoration: none;
+  transition: border-color 0.3s ease-out, background-color 0.3s ease-out;
+
+  &+& {
+    margin-left: 10px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.65;
+    box-shadow: none;
+  }
+
+  &-primary {
+    color: $white;
+    border-color: $primary;
+    background-color: $primary;
+
+    &:hover {
+      border-color: $green;
+      background-color: $green;
+    }
+  }
+
+  &-secondary {
+    color: $primary;
+    border-color: $primary;
+    background-color: transparent;
+
+    &:hover {
+      background-color: $primary;
+      color: $white;
+    }
+  }
+
+  &-dark {
+    color: $color-background;
+    border-color: #060400;
+    background-color: #130f00;
+
+    &:hover {
+      background-color: color.adjust(#060400, $lightness: 7%); //lighten(#060400, 7);
+    }
+  }
+
+  &-white {
+    background: $white;
+    color: $primary;
+
+    &:hover {
+      background-color: color.adjust($white, $lightness: -10%); //darken($white, 10);
+    }
+  }
+
+  &-link {
+    background: transparent;
+  }
+
+  &-ghost {
+    border-color: $white;
+    background: transparent;
+    color: $white;
+
+    &:hover {
+      background-color: $white;
+      color: $primary;
+    }
+  }
+
+  &-sm {
+    font-size: 15px;
+    padding: 8px 16px;
+  }
+
+  &-container {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    margin-top: 70px;
+
+    .btn {
+      display: block;
+    }
+
+    @media screen and (min-width: $width-md) {
+      flex-direction: row;
+
+      .btn {
+        display: inline-block;
+      }
+    }
+  }
+
+  &-block {
+    display: block;
+    width: 100%;
+  }
+
+  &.btn-right {
+    margin-left: auto;
+    display: block;
+  }
+
+  &-icon {
+    margin-right: 5px;
+  }
+
+  &-arrow {
+    font-family: 'Poppins';
+    color: $primary;
+    background: $secondary-10;
+    transition: background ease-out 0.3s;
+    text-decoration: none;
+    font-size: var(--btn-arrow-font-size);
+    font-weight: 600;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: none;
+
+    &:hover {
+      background: $secondary-40;
+    }
+
+    .btn-arrow-number {
+      font-weight: 700;
+      margin-right: 20px;
+    }
+
+    .btn-arrow-icon {
+      background: $primary;
+      color: $white;
+      display: inline-block;
+      border-radius: 50px;
+      height: 40px;
+      width: 40px;
+      margin-left: auto;
+      text-align: center;
+
+      span {
+        font-size: 18px;
+        line-height: 40px;
+      }
+    }
+
+    &-lg {
+      padding: 12px 16px 12px 30px;
+    }
+
+    &-xl {
+      padding: 30px 30px 30px 40px;
+    }
+
+    &.green {
+      background-color: $green-10;
+      border-color: $green-10;
+
+      &:hover {
+        border-color: $green;
+      }
+    }
+
+    &.pink {
+      background-color: $pink-10;
+      border-color: $pink-10;
+
+      &:hover {
+        border-color: $pink;
+      }
+    }
+
+    &.yellow {
+      background-color: $yellow-10;
+      border-color: $yellow-10;
+
+      &:hover {
+        border-color: $yellow;
+      }
+    }
+  }
+
+  &-exercise {
+    background: $secondary-dark;
+    font-size: 19px;
+    color: $white;
+    border: 2px solid $secondary-dark;
+    padding: 10px 10px 10px 25px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    .btn-arrow-icon {
+      background: $white;
+      color: $secondary-dark;
+      display: inline-block;
+      border-radius: 50px;
+      height: 40px;
+      width: 40px;
+      margin-left: auto;
+      text-align: center;
+
+      span {
+        font-size: 18px;
+        line-height: 40px;
+      }
+    }
+
+    &:hover {
+      background: $secondary;
+      border-color: $secondary;
+    }
+  }
+
+  &-download {
+    display: none;
+
+    &+.card {
+      margin-top: 60px;
+    }
+
+    @media screen and (min-width: 1025px) {
+      display: inline-block;
+    }
+  }
+
+  &-print {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    margin: 0;
+    z-index: 10;
+    background-color: $white;
+  }
+}
+
+.btn+p,
+button+p {
+  margin-top: 30px;
+}
+
+button {
+  font-family: 'Poppins';
+
+  &:focus {
+    outline: none;
+
+    .is-accessible & {
+      outline: 2px solid $pink;
+    }
+  }
+}

@@ -1,0 +1,9 @@
+:host {
+  @media screen and (min-width: 1025px) {
+    display: none;
+  }
+
+  .container-content {
+    margin-top: -20px;
+  }
+}

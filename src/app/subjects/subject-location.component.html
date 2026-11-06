@@ -1,0 +1,13 @@
+<div class="wrapper wrapper-space">
+  <div class="container">
+    <div class="container-content">
+      <h1 class="text-center" tabindex="-1">
+        <span class="sr-only">
+          {{ 'navigation.welcomeTo' | translate }} {{currentSubjectName$ | async}}.&#10240;
+        </span>
+        <span>{{ 'navigation.choosePlanetHeading' | translate }}</span>
+      </h1>
+      <app-navigation-list [items]="areas$ | async" [showPlanets]="true"></app-navigation-list>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+[
+  {
+    "type": "instantAudio",
+    "content": {},
+    "name": "Bli kjent med Exxi"
+  },
+  {
+    "type": "instantAudio",
+    "content": {},
+    "name": "Sånn styrer du punktraketten"
+  },
+  {
+    "slug": "lydene",
+    "type": "path",
+    "items": [
+            {
+        "name": "exxi",
+        "type": "instantAudio",
+        "content": {
+          "audio": "/assets/audio/exxi/exxi-later-sa-har.wav",
+          "robotAnimation": "talk"
+        }
+      },
+      {
+        "name": "På rakettbasen",
+        "type": "instantAudio",
+        "content": {
+          "audio": "/assets/audio/backgrounds/spacestation-normal.aac",
+          "audioDuration": 25000
+        }
+      },
+      {
+        "name": "I rommet",
+        "type": "instantAudio",
+        "content": {
+          "audio": "/assets/audio/backgrounds/space-normal.aac",
+          "audioDuration": 25000
+        }
+      },
+      {
+        "name": "Punktraketten reiser",
+        "type": "instantAudio",
+        "content": {
+          "audio": "/assets/audio/rocket.aac"
+        }
+      },
+      {
+        "name": "Riktig svar",
+        "type": "instantAudio",
+        "content": {
+          "audio": "/assets/audio/correct.wav",
+          "robotAnimation": "correct"
+        }
+      },
+      {
+        "name": "Feil svar",
+        "type": "instantAudio",
+        "content": {
+          "audio": "/assets/audio/incorrect.aac",
+          "robotAnimation": "incorrect"
+        }
+      },
+      {
+        "name": "Oppdraget er utført",
+        "type": "instantAudio",
+        "content": {
+          "audio": "/assets/audio/achievement.aac",
+          "robotAnimation": "achievement"
+        }
+      }
+    ],
+    "name": "Lydene"
+  },
+  {
+    "name": "Test oppdragene i ABC-galaksen",
+    "slug": "test-oppdragene-i-abc-galaksen",
+    "type": "path",
+    "items": [
+      {
+        "name": "Marker den som er ulik",
+        "slug": "les-og-marker-marker-den-som-er-ulik",
+        "type": "exercise"
+      },
+      {
+        "name": "Marker den som er ulik",
+        "slug": "les-og-marker-marker-den-som-er-ulik-2",
+        "type": "exercise"
+      },
+      {
+        "name": "Har du en nese?",
+        "slug": "lytt-og-marker-har-du-en-nese",
+        "type": "exercise"
+      },
+      {
+        "name": "Har du tre armer?",
+        "slug": "lytt-og-marker-har-du-tre-armer",
+        "type": "exercise"
+      },
+      {
+        "name": "Hvilken lyd hører du først i ordet arm? Skriv svaret.",
+        "slug": "lytt-og-skriv-hvilken-lyd-horer-du-forst-i-ordet-arm-skriv-svaret",
+        "type": "exercise"
+      },
+      {
+        "name": "Hvilken lyd hører du først i ordet ape? Skriv svaret.",
+        "slug": "lytt-og-skriv-hvilken-lyd-horer-du-forst-i-ordet-ape-skriv-svaret",
+        "type": "exercise"
+      },
+      {
+        "name": "Les bokstaven og skriv den fem ganger med mellomrom.",
+        "slug": "les-og-skriv-les-bokstaven-og-skriv-den-fem-ganger-med-mellomrom",
+        "type": "exercise"
+      },
+      {
+        "name": "Les bokstaven og skriv den fem ganger med mellomrom.",
+        "slug": "les-og-skriv-les-bokstaven-og-skriv-den-fem-ganger-med-mellomrom-2",
+        "type": "exercise"
+      }
+    ]
+  },
+  {
+    "name": "Test oppdragene i matematikkgalaksen",
+    "slug": "Matematikkgalaksen",
+    "type": "path"
+  }
+]

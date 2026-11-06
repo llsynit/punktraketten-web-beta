@@ -1,0 +1,30 @@
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.balloons {
+  background-image: url('/assets/img/jippi.svg');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: contain;
+  width: 100%;
+  height: 100%;
+
+  &-container {
+    position: absolute;
+    top: 10px;
+    width: calc((100vw - var(--container-content-width)) / 2);
+    height: 50%;
+    padding: 20px;
+
+    &-left {
+      left: 0;
+    }
+
+    &-right {
+      right: 0;
+    }
+  }
+}

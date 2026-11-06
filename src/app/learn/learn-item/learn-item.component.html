@@ -1,0 +1,43 @@
+<div class="wrapper wrapper-station">
+  <div class="container">
+    @if (item) {
+      <div class="exercise-wrapper container-content">
+        <div class="exercise-content">
+          <h1 class="sr-only" tabindex="0">
+            {{item.name}}
+          </h1>
+          <div
+            [innerHTML]="item.content.audioText"
+          ></div>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm exercise-btn btn-muted"
+            (click)="toggleAudio()"
+            >
+            <span>
+              <span class="fas fa-volume btn-icon" aria-hidden="true"></span>
+              {{ 'audio.toggleInstruction' | translate }}
+            </span>
+          </button>
+          <exercise-component
+            [exercise]="item.content"
+            (answered)="onAnswered($event)"
+          ></exercise-component>
+        </div>
+        <button class="btn btn-exercise" (click)="next()" #nextButton>
+          @if (nextItemSlug) {
+            <span>{{ 'actions.next' | translate }}</span>
+          }
+          @if (!nextItemSlug) {
+            <span>{{ 'actions.finish' | translate }}</span>
+          }
+          <div class="btn-arrow-icon">
+            <span class="far fa-arrow-right" aria-hidden="true"></span>
+          </div>
+        </button>
+      </div>
+    }
+  </div>
+  <div class="station-floor"></div>
+  <div class="planet-ground"></div>
+</div>

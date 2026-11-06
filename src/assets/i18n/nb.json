@@ -1,0 +1,51 @@
+{
+  "app": {
+    "title": "Punktraketten"
+  },
+  "navigation": {
+    "choosePlanet": "Velg planet",
+    "chooseMission": "Velg oppdrag",
+    "spaceStation": "Romstasjonen",
+    "back": "Tilbake",
+    "backTo": "Tilbake til {destination}",
+    "breadcrumbs": "Brødsmulesti",
+    "to": "Til",
+    "testStation": "Teststasjonen",
+    "homeBase": "Rombasen",
+    "chooseMissionHeading": "Velg et oppdrag",
+    "choosePlanetHeading": "Velg en planet",
+    "welcomeTo": "Velkommen til",
+    "allStations": "Alle stasjoner",
+    "chooseContent": "Velg innhold",
+    "travelTo": "Reis til"
+  },
+  "notFound": {
+    "heading": "Siden fantes ikke",
+    "description": "Siden du forsøkte å nå fantes ikke.",
+    "homeLink": "Gå til startsiden"
+  },
+  "screenResolution": {
+    "heading": "Skjermbredden er for liten",
+    "requirement": "Punktraketten krever en skjermbredde større enn 1024px. Det innebærer at læremiddelet ikke fungerer på smarttelefoner eller mindre nettbrett.",
+    "screenIs": "Din skjermoppløsning er",
+    "windowIs": "Nettleserens vindu er",
+    "increaseResolution": "Om skjermoppløsningen er for liten kan du øke den i innstillingene for datamaskinen din.",
+    "zoomOut": "Om du har zoomet inn nettsiden kan du prøve å zoome ut. Du kan også prøve å forstørre nettleserens vindu om ikke det allerede dekker hele skjermen."
+  },
+  "status": {
+    "loading": "Henter …"
+  },
+  "errors": {
+    "contentLoadFailed": "Noe gikk galt da innholdet skulle hentes."
+  },
+  "actions": {
+    "retryLoad": "Prøv igjen",
+    "next": "Neste",
+    "finish": "Ferdig"
+  },
+  "audio": {
+    "listenToInstruction": "Lytt på instruksjon",
+    "playSound": "Spill lyd",
+    "toggleInstruction": "Spill av eller stopp instruksjon"
+  }
+}

@@ -1,0 +1,8 @@
+@if (showRocket$ | async; as showRocket) {
+  <div class="rocket-container">
+    <app-rocket
+      [config]="{ rotation: 90, isFlying: showRocket }"
+      [class.flying]="showRocket"
+    ></app-rocket>
+  </div>
+}

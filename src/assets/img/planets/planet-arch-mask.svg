@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="planets" xmlns="http://www.w3.org/2000/svg" width="200" height="200" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-1" x="-1036.14" y="-1631.83" width="1920" height="1280"/>
+    </clipPath>
+    <clipPath id="clippath-1">
+      <rect class="cls-1" x="-441.14" y="-808.91" width="1706.2" height="563.61" transform="translate(138.29 83.35) rotate(-13.86)"/>
+    </clipPath>
+  </defs>
+  <path d="M183.83,17.73c-6.39-6.39-48.77,25.62-94.66,71.5C43.29,135.11,11.28,177.49,17.67,183.89c3.79,3.79,20.22-5.92,42.52-23.99-1.84-1.32-4.31-3.21-6.04-4.64-9.57,7.4-16,11.11-17.48,9.63-3.53-3.53,22.3-35.07,57.69-70.46,35.39-35.39,66.93-61.22,70.46-57.69,1.77,1.77-3.87,10.63-14.42,23.49,1.61,1.96,3.08,4,4.42,6.1,21.26-25.36,33.13-44.48,29.01-48.6Z"/>
+</svg>

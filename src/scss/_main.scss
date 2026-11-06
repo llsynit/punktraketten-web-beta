@@ -1,0 +1,263 @@
+@use 'variables' as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: Poppins, Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  background: $color-background;
+  color: $text-black;
+}
+
+app-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  background: $color-dark-background;
+  padding: 0;
+  flex: 1 0 auto;
+
+  &.show-navigation {
+    .wrapper {
+      min-height: calc(100vh - var(--navbar-height));
+
+      &-planet .planet-ground {
+        bottom: var(--navbar-height);
+      }
+    }
+
+    .container-rocket,
+    .container-robot {
+      padding-bottom: calc(5vh + var(--navbar-height));
+    }
+  }
+
+  .wrapper {
+    display: flex;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    min-height: 100vh;
+
+    &-station {
+      background-color: $color-background-space-station;
+
+      &:before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - var(--background-ground-height));
+        background-image: url('/assets/img/backgrounds/rymdbas-bg.svg');
+        background-color: $color-background-space-station;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: bottom;
+      }
+
+      .station-floor {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: var(--background-ground-height);
+        background-image: url('/assets/img/backgrounds/rymdbas-golv.svg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center top;
+      }
+    }
+
+    &-space {
+      background-image: url('/assets/img/backgrounds/galaxen.svg');
+    }
+
+    &-planet {
+      background-image: url('/assets/img/backgrounds/planet.svg');
+      clip-path: inset(0 0 0 0);
+
+      .planet-ground {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: var(--background-ground-height);
+        background-image: url('/assets/img/backgrounds/planet-mark.svg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center top;
+      }
+    }
+  }
+}
+
+.container {
+  max-width: 1230px;
+  margin: calc(var(--container-margin-top) + var(--back-btn-top)) auto 30px;
+  display: block;
+  z-index: 1;
+
+  &.container-lg {
+    max-width: $width-lg;
+  }
+
+  &-content {
+    width: var(--container-content-width);
+    max-width: $width-md;
+    margin: 0 auto;
+    background: $white;
+    padding: var(--container-content-padding);
+    border-radius: var(--container-content-border-radius);
+    min-height: 50vh;
+    z-index: 1;
+    position: relative;
+
+    img {
+      width: 100%;
+      margin-bottom: 40px;
+    }
+  }
+
+  &-robot,
+  &-rocket {
+    position: fixed;
+    top: 0;
+    width: calc((100vw - var(--container-content-width)) / 2);
+    height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6vh;
+    z-index: 1;
+    pointer-events: none;
+    transition: padding var(--navbar-transition-duration) ease-in-out;
+  }
+
+  &-rocket {
+    left: 0;
+  }
+
+  &-robot {
+    right: 0;
+  }
+}
+
+.section {
+  padding: 30px 0;
+}
+
+[hidden] {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap; /* added line */
+  border: 0;
+}
+
+.paragraph-content:last-child {
+  margin-bottom: 60px;
+}
+
+ol {
+  padding-left: 20px;
+  margin-bottom: 10px;
+
+  @media screen and (min-width: $width-md) {
+    margin-bottom: 50px;
+  }
+
+  img {
+    margin-bottom: 0;
+  }
+
+  li {
+    padding-left: 5px;
+    margin-bottom: 20px;
+    line-height: 1.4;
+
+    &::marker {
+      font-weight: 700;
+      font-family: Poppins, Arial, sans-serif;
+    }
+  }
+}
+
+.desktop {
+  display: none !important;
+
+  @media screen and (min-width: 1025px) {
+    display: block !important;
+  }
+}
+
+.img-sm {
+  max-width: 200px;
+}
+
+.img-md {
+  max-width: 600px;
+}
+
+img {
+  &.img-sm-md {
+    width: 60%;
+    height: auto;
+    max-width: 456px;
+  }
+}
+
+.width {
+  &-sm {
+    max-width: $width-sm;
+  }
+
+  &-xs {
+    max-width: $width-xs;
+  }
+}
+
+.m-auto {
+  margin: auto;
+}
+
+.scroll-x {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.navigation-list {
+  list-style: none;
+  padding: 0;
+}
+
+.desktop {
+  display: none !important;
+
+  @media screen and (min-width: 1025px) {
+    display: block !important;
+  }
+}

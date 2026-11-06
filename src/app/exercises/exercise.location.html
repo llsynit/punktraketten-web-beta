@@ -1,0 +1,25 @@
+<div class="wrapper wrapper-planet">
+  <div class="container">
+    @if (exercise) {
+      <div class="exercise-wrapper container-content">
+        <div class="exercise-content">
+          <h1 class="sr-only">{{currentBlockName$ | async}}</h1>
+          <p #audioText class="exercise-question">
+            {{exercise.audioText}}
+          </p>
+          @if (exercise.audio || soundExercise.sound) {
+            <audio-button-component></audio-button-component>
+          }
+          <exercise-component [exercise]="exercise" (answered)="onAnswered($event)"></exercise-component>
+        </div>
+        <button class="btn btn-exercise btn-muted" (click)="nextExercise()">
+          Neste oppgave
+          <div class="btn-arrow-icon">
+            <span class="far fa-arrow-right" aria-hidden="true"></span>
+          </div>
+        </button>
+      </div>
+    }
+  </div>
+  <div class="planet-ground"></div>
+</div>

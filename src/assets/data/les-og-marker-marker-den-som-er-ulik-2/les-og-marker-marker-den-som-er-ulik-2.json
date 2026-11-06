@@ -1,0 +1,39 @@
+{
+  "key": "",
+  "contentType": "ValjRattSvar",
+  "audio": "les-og-marker-marker-den-som-er-ulik-2/les-og-marker-marker-den-som-er-ulik-2.aac",
+  "audioText": "<p class='exercise-question'>Marker den som er ulik</p>",
+  "options": [
+    {
+      "text": "a",
+      "unicode": "&#x2801;",
+      "isCorrect": false
+    },
+    {
+      "text": "a",
+      "unicode": "&#x2801;",
+      "isCorrect": false
+    },
+    {
+      "text": "é",
+      "unicode": "&#x283f;",
+      "isCorrect": true
+    },
+    {
+      "text": "a",
+      "unicode": "&#x2801;",
+      "isCorrect": false
+    },
+    {
+      "text": "a",
+      "unicode": "&#x2801;",
+      "isCorrect": false
+    },
+    {
+      "text": "a",
+      "unicode": "&#x2801;",
+      "isCorrect": false
+    }
+  ],
+  "active": true
+}

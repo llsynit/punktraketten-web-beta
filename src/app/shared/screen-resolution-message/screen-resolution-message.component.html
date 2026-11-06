@@ -1,0 +1,23 @@
+@if (viewportWidth$ | async; as width) {
+  <div class="container">
+    @if (width < 1025) {
+      <div class="container-content">
+        <h1 tabindex="-1">{{ 'screenResolution.heading' | translate }}</h1>
+        <p>
+          {{ 'screenResolution.requirement' | translate }}
+        </p>
+        <p>
+          {{ 'screenResolution.screenIs' | translate }}
+          <strong>{{screenWidth}} × {{screenHeight}}px</strong>.<br />
+          {{ 'screenResolution.windowIs' | translate }}
+          <strong>{{viewportWidth$ | async}} × {{viewportHeight$ | async}}px</strong
+            >.
+          </p>
+          <p>
+            {{ 'screenResolution.increaseResolution' | translate }}
+          </p>
+          <p>{{ 'screenResolution.zoomOut' | translate }}</p>
+        </div>
+      }
+    </div>
+  }

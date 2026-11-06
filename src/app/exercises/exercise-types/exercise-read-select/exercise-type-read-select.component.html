@@ -1,0 +1,17 @@
+<select-answer-component [textOptions]="options | textOptions" [brailleOptions]="options | brailleOptions"
+  (submit)="onSubmit($event)">
+  <span class="sr-only">&#10240;&#10240;</span>
+  <span class="exercise-read-select-label">
+    <span class="exercise-braille">
+      @for (unicode of formattedUnicode; track $index) {
+        <span [innerHTML]="unicode"
+        [attr.aria-hidden]="hideCharacter(unicode)"></span>
+      }
+    </span>
+    <span class="exercise-characters">
+      @for (char of formattedQuestion; track $index) {
+        <span aria-hidden="true"  [innerHTML]="char"></span>
+      }
+    </span>
+  </span>
+</select-answer-component>

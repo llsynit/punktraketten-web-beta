@@ -1,0 +1,9 @@
+<div class="wrapper wrapper-station">
+  <div class="container">
+    <div class="container-content">
+      <h1 class="text-center" tabindex="-1">{{ 'navigation.allStations' | translate }}</h1>
+      <app-learn-navigation-list [items]="sections$ | async"></app-learn-navigation-list>
+    </div>
+  </div>
+  <div class="station-floor"></div>
+</div>

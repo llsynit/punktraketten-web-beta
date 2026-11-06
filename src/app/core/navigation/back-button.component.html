@@ -1,0 +1,11 @@
+@if (show$ | async) {
+  <button class="btn btn-white" (click)="navigateBack()">
+    <span aria-hidden="true" class="fas fa-arrow-left"></span>
+    @if (backText$ | async; as backText) {
+      <span class="sr-only">{{backText.readingLabel}}</span>
+      @if (backText.visibleLabel) {
+        <span aria-hidden="true">{{backText.visibleLabel}}</span>
+      }
+    }
+  </button>
+}

@@ -1,0 +1,84 @@
+@use '../../../scss/variables' as *;
+
+
+.planet {
+  --arch-scale: 56%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+
+  &.pink, .arch.pink, .pattern.pink {
+    background: $pink;
+  }
+
+  &.yellow, .arch.yellow, .pattern.yellow {
+    background: $yellow;
+  }
+
+  &.green, .arch.green, .pattern.green {
+    background: $green;
+  }
+
+  &.purple, .arch.purple, .pattern.purple {
+    background: $secondary;
+  }
+
+  & > div {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+    mask-size: cover;
+    background-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .shade {
+    z-index: 1;
+
+    &-1 {
+      background-image: url('/assets/img/planets/planet-shade-1.svg');
+    }
+
+    &-2 {
+      background-image: url('/assets/img/planets/planet-shade-2.svg');
+    }
+  }
+
+  .pattern {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 99%;
+    width: 99%;
+
+    &-1 {
+      mask-image: url('/assets/img/planets/planet-pattern-1.svg');
+    }
+
+    &-2 {
+      mask-image: url('/assets/img/planets/planet-pattern-2.svg');
+    }
+  }
+
+  .arch {
+    z-index: 3;
+    top: calc(var(--arch-scale)/ -2);
+    left: calc(var(--arch-scale)/ -2);
+    height: calc(100% + var(--arch-scale));
+    width: calc(100% + var(--arch-scale));
+    mask: url('/assets/img/planets/planet-arch-mask.svg');
+    mask-position: center;
+    mask-size: cover;
+
+    &-shadow {
+      z-index: 2;
+      top: calc(var(--arch-scale)/ -2);
+      left: calc(var(--arch-scale)/ -2);
+      height: calc(100% + var(--arch-scale));
+      width: calc(100% + var(--arch-scale));
+      background-image: url('/assets/img/planets/planet-arch.svg');
+    }
+  }
+}
