@@ -6,7 +6,7 @@ describe('AudioResolver manifest v1', () => {
     resources: {
       'exercise.example': {
         nb: '/assets/audio/nb/oppgave-01.aac',
-        sv: '/assets/audio/sv/uppgift-99.wav'
+        sv: '/assets/audio/sv/uppgift-99.mp3'
       },
       'exercise.swedish-only': { sv: '/assets/audio/sv/bara-svenska.mp3' }
     }
@@ -17,7 +17,7 @@ describe('AudioResolver manifest v1', () => {
       status: 'found', path: '/assets/audio/nb/oppgave-01.aac'
     });
     expect(resolveAudio(manifest, 'exercise.example', 'sv')).toEqual({
-      status: 'found', path: '/assets/audio/sv/uppgift-99.wav'
+      status: 'found', path: '/assets/audio/sv/uppgift-99.mp3'
     });
   });
 
@@ -36,8 +36,8 @@ describe('AudioResolver manifest v1', () => {
   });
 
   it('rejects traversal and query fragments', () => {
-    for (const path of ['/assets/audio/../secret.wav', '/assets/audio/a.wav?x=1',
-                        '/assets/audio//bad.wav', '/assets/audio/a.txt']) {
+    for (const path of ['/assets/audio/../secret.mp3', '/assets/audio/a.mp3?x=1',
+                        '/assets/audio//bad.mp3', '/assets/audio/a.txt']) {
       expect(() => validateAudioManifest({
         schemaVersion: 1, resources: { test: { nb: path } }
       })).toThrow();
@@ -46,7 +46,7 @@ describe('AudioResolver manifest v1', () => {
 
   it('rejects unknown languages and unexpected fields', () => {
     expect(() => validateAudioManifest({
-      schemaVersion: 1, resources: { test: { en: '/assets/audio/test.wav' } }
+      schemaVersion: 1, resources: { test: { en: '/assets/audio/test.mp3' } }
     })).toThrow();
     expect(() => validateAudioManifest({
       schemaVersion: 1, resources: {}, fallback: 'sv'
@@ -55,7 +55,7 @@ describe('AudioResolver manifest v1', () => {
 
   it('rejects invalid version, IDs and empty language mappings', () => {
     expect(() => validateAudioManifest({ schemaVersion: true, resources: {} })).toThrow();
-    expect(() => validateAudioManifest({ schemaVersion: 1, resources: { 'Bad ID': { nb: '/assets/audio/a.wav' } } })).toThrow();
+    expect(() => validateAudioManifest({ schemaVersion: 1, resources: { 'Bad ID': { nb: '/assets/audio/a.mp3' } } })).toThrow();
     expect(() => validateAudioManifest({ schemaVersion: 1, resources: { test: {} } })).toThrow();
   });
 });

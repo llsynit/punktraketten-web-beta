@@ -19,7 +19,7 @@ import { StudentContentQueries } from '../home/state/student-content.queries';
 })
 export class FeedbackMissionComponent implements OnInit {
 
-  private readonly missionCompletedAudio = 'assets/audio/exxi/625_Bra_jobba_osv.wav';
+  private readonly missionCompletedAudio = 'assets/audio/exxi/625_Bra_jobba_osv.mp3';
   private canTalk: boolean = true;
 
   constructor(

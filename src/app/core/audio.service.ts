@@ -9,7 +9,7 @@ export class AudioService {
   currentlyPlaying$ = new BehaviorSubject<string | null>(null);
   private _stoppedPlaying$ = new Subject<void>;
 
-  private correctUrl: string = '/assets/audio/correct.wav';
+  private correctUrl: string = '/assets/audio/correct.mp3';
   private inCorrectUrl: string = '/assets/audio/incorrect.aac';
   private missionCompletedUrl: string = '/assets/audio/achievement.aac';
   private rocketUrl: string = "/assets/audio/rocket.aac";

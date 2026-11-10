@@ -22,7 +22,7 @@ export class HomeLocationComponent implements AfterViewInit, OnDestroy, OnInit {
   public error$: Observable<boolean> = inject(Store).select(StudentContentQueries.error());
 
   private readonly spaceStationSound = 'assets/audio/backgrounds/spacestation-bg.aac';
-  private readonly robotIntroSrc = 'assets/audio/exxi/punktraketen-intro.wav';
+  private readonly robotIntroSrc = 'assets/audio/exxi/punktraketen-intro.mp3';
   private audioTimeout?: ReturnType<typeof setTimeout>;
 
   constructor(

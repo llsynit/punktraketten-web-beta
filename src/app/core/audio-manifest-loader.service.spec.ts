@@ -29,7 +29,7 @@ describe('AudioManifestLoaderService', () => {
     let failed = false;
     service.load().subscribe({ error: () => failed = true });
     http.expectOne('/assets/data/audio-manifest.v1.json')
-      .flush({ schemaVersion: 1, resources: { a: { en: '/assets/audio/a.wav' } } });
+      .flush({ schemaVersion: 1, resources: { a: { en: '/assets/audio/a.mp3' } } });
     expect(failed).toBeTrue();
   });
 

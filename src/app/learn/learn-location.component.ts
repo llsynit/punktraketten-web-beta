@@ -18,7 +18,7 @@ export class LearnLocationComponent implements OnInit, OnDestroy {
 
   sections$: Observable<(LearnSectionModel | LearnItemModel)[]> = inject(Store).select(LearnContentQueries.sections());
 
-  private readonly testStationIntro = "assets/audio/exxi/teststationen-intro.wav";
+  private readonly testStationIntro = "assets/audio/exxi/teststationen-intro.mp3";
   private audioTimeout: number;
 
   constructor(private robotService: RobotService, private router: Router, private routerService: RouterService, private audioService: AudioService) { }

@@ -23,7 +23,7 @@
         "resources": {
           "exercise.example": {
             "nb": "/assets/audio/nb/oppgave-01.aac",
-            "sv": "/assets/audio/sv/uppgift-99.wav"
+            "sv": "/assets/audio/sv/uppgift-99.mp3"
           },
           "swedish.only": {
             "sv": "/assets/audio/sv/only.mp3"
@@ -42,7 +42,7 @@
           "id": "exercise.example",
           "language": "sv",
           "status": "found",
-          "path": "/assets/audio/sv/uppgift-99.wav"
+          "path": "/assets/audio/sv/uppgift-99.mp3"
         },
         {
           "id": "swedish.only",
@@ -75,7 +75,7 @@
         "schemaVersion": 1,
         "resources": {
           "a": {
-            "en": "/assets/audio/a.wav"
+            "en": "/assets/audio/a.mp3"
           }
         }
       },
@@ -97,7 +97,7 @@
         "schemaVersion": 1,
         "resources": {
           "a": {
-            "nb": "/assets/audio/../secret.wav"
+            "nb": "/assets/audio/../secret.mp3"
           }
         }
       },
@@ -109,7 +109,7 @@
         "schemaVersion": 1,
         "resources": {
           "a": {
-            "nb": "/assets/audio/a.wav?x=1"
+            "nb": "/assets/audio/a.mp3?x=1"
           }
         }
       },
@@ -121,7 +121,7 @@
         "schemaVersion": 1,
         "resources": {
           "Bad ID": {
-            "nb": "/assets/audio/a.wav"
+            "nb": "/assets/audio/a.mp3"
           }
         }
       },

@@ -21,7 +21,7 @@ export class LearnItemComponent implements OnInit {
   public nextItemSlug: string | null;
   public backgroundImage$: Observable<string>;
   public item: LearnItemModel;
-  private readonly exercisesOutro = "assets/audio/exxi/bra-jobbat-teststationen.wav";
+  private readonly exercisesOutro = "assets/audio/exxi/bra-jobbat-teststationen.mp3";
 
   constructor(
     private robotService: RobotService,

@@ -14,7 +14,7 @@ describe('ExerciseService mission restart', () => {
     const service = new ExerciseService(store, {} as Router, {} as RobotService, {} as AudioService);
     const audio = jasmine.createSpy('instruction audio');
     const subscription = service.audio$.subscribe(audio);
-    const exercise = { key: 'only-exercise', audio: 'instruction.wav' } as Exercise;
+    const exercise = { key: 'only-exercise', audio: 'instruction.mp3' } as Exercise;
 
     try {
       audio.calls.reset();
@@ -23,7 +23,7 @@ describe('ExerciseService mission restart', () => {
       exerciseChanges.next(null);
       exerciseChanges.next({ ...exercise });
 
-      expect(audio.calls.allArgs()).toEqual([['instruction.wav'], ['instruction.wav']]);
+      expect(audio.calls.allArgs()).toEqual([['instruction.mp3'], ['instruction.mp3']]);
       expect(service.autoplay).toBeTrue();
     } finally {
       subscription.unsubscribe();

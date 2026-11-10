@@ -17,7 +17,7 @@
         "name": "exxi",
         "type": "instantAudio",
         "content": {
-          "audio": "/assets/audio/exxi/exxi-later-sa-har.wav",
+          "audio": "/assets/audio/exxi/exxi-later-sa-har.mp3",
           "robotAnimation": "talk"
         }
       },
@@ -48,7 +48,7 @@
         "name": "Riktig svar",
         "type": "instantAudio",
         "content": {
-          "audio": "/assets/audio/correct.wav",
+          "audio": "/assets/audio/correct.mp3",
           "robotAnimation": "correct"
         }
       },

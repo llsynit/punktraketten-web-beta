@@ -55,27 +55,27 @@ describe('Audio playback without a recording', () => {
   it('does not let an earlier failure stop a newer recording', fakeAsync(() => {
     let reject: (reason: unknown) => void = () => {};
     play.and.returnValue(new Promise<void>((resolve, rejectPromise) => { reject = rejectPromise; }));
-    void service.play('missing.wav');
+    void service.play('missing.mp3');
     play.and.returnValue(Promise.resolve());
-    void service.play('available.wav');
+    void service.play('available.mp3');
     const finished = jasmine.createSpy('finished');
     service.stoppedPlaying$.subscribe(finished);
     reject({ name: 'NotSupportedError' });
     flushMicrotasks();
     tick();
     expect(finished).not.toHaveBeenCalled();
-    expect(service.currentlyPlaying$.value).toBe('available.wav');
+    expect(service.currentlyPlaying$.value).toBe('available.mp3');
   }));
 
   it('keeps successful audio playing until it ends', fakeAsync(() => {
     play.and.returnValue(Promise.resolve());
-    void service.play('available.wav');
+    void service.play('available.mp3');
     const finished = jasmine.createSpy('finished');
     service.stoppedPlaying$.subscribe(finished);
     flushMicrotasks();
     tick();
     expect(finished).not.toHaveBeenCalled();
-    expect(service.currentlyPlaying$.value).toBe('available.wav');
+    expect(service.currentlyPlaying$.value).toBe('available.mp3');
     audio.onended!.call(audio, new Event('ended'));
     expect(finished).toHaveBeenCalledTimes(1);
   }));
@@ -85,7 +85,7 @@ describe('Audio playback without a recording', () => {
     const robot = new RobotService(service);
     const talking: boolean[] = [];
     robot.isTalking$.subscribe(value => talking.push(value));
-    void robot.startTalking('missing.wav');
+    void robot.startTalking('missing.mp3');
     flushMicrotasks();
     tick();
     expect(talking).not.toContain(true);
