@@ -1,3 +1,4 @@
+import { appAssetPath } from './app-asset-path';
 import { Injectable } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -42,7 +43,7 @@ export class AudioService {
       return false;
     }
 
-    this.audio.src = source;
+    this.audio.src = appAssetPath(source);
     this.audio.currentTime = 0;
     try {
       await this.audio.play();

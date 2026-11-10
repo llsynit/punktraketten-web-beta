@@ -38,11 +38,11 @@
     z-index: 1;
 
     &-1 {
-      background-image: url('/assets/img/planets/planet-shade-1.svg');
+      background-image: url('../../../assets/img/planets/planet-shade-1.svg');
     }
 
     &-2 {
-      background-image: url('/assets/img/planets/planet-shade-2.svg');
+      background-image: url('../../../assets/img/planets/planet-shade-2.svg');
     }
   }
 
@@ -54,11 +54,11 @@
     width: 99%;
 
     &-1 {
-      mask-image: url('/assets/img/planets/planet-pattern-1.svg');
+      mask-image: url('../../../assets/img/planets/planet-pattern-1.svg');
     }
 
     &-2 {
-      mask-image: url('/assets/img/planets/planet-pattern-2.svg');
+      mask-image: url('../../../assets/img/planets/planet-pattern-2.svg');
     }
   }
 
@@ -68,7 +68,7 @@
     left: calc(var(--arch-scale)/ -2);
     height: calc(100% + var(--arch-scale));
     width: calc(100% + var(--arch-scale));
-    mask: url('/assets/img/planets/planet-arch-mask.svg');
+    mask: url('../../../assets/img/planets/planet-arch-mask.svg');
     mask-position: center;
     mask-size: cover;
 
@@ -78,7 +78,7 @@
       left: calc(var(--arch-scale)/ -2);
       height: calc(100% + var(--arch-scale));
       width: calc(100% + var(--arch-scale));
-      background-image: url('/assets/img/planets/planet-arch.svg');
+      background-image: url('../../../assets/img/planets/planet-arch.svg');
     }
   }
 }

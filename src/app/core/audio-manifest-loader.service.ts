@@ -1,3 +1,4 @@
+import { appAssetPath } from './app-asset-path';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
@@ -6,7 +7,7 @@ import { AudioManifestV1, validateAudioManifest } from './audio-resolver';
 /** Opt-in manifest loader. Does not modify playback or fetch anything until load() is called. */
 @Injectable({ providedIn: 'root' })
 export class AudioManifestLoaderService {
-  private readonly manifestUrl = '/assets/data/audio-manifest.v1.json';
+  private readonly manifestUrl = appAssetPath('/assets/data/audio-manifest.v1.json');
 
   constructor(private readonly http: HttpClient) {}
 

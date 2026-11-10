@@ -1,3 +1,4 @@
+import { appAssetPath } from '../core/app-asset-path';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map, shareReplay } from 'rxjs';
@@ -15,7 +16,7 @@ interface RawContentNode {
 @Injectable()
 export class ContentRepository {
   private readonly data$ = this.http
-    .get<RawContentNode[]>('/assets/data/punktraketten.json')
+    .get<RawContentNode[]>(appAssetPath('/assets/data/punktraketten.json'))
     .pipe(
       map((tree) => this.normalizeTree(tree)),
       shareReplay(1)

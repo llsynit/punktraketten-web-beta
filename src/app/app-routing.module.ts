@@ -46,7 +46,9 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, {
+    useHash: new URL(document.baseURI).pathname === '/punktraketten-web/',
+  })],
   exports: [RouterModule],
 })
 export class AppRoutingModule { }

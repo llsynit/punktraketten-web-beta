@@ -1,3 +1,4 @@
+import { appAssetPath } from '../../core/app-asset-path';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, catchError, map, of, shareReplay, switchMap } from 'rxjs';
@@ -50,7 +51,7 @@ export class TranslationService {
 
   private load(language: InterfaceLanguage): Observable<Translations> {
     if (!this.dictionaries.has(language)) {
-      const request$ = this.http.get<Translations>(`/assets/i18n/${language}.json`).pipe(
+      const request$ = this.http.get<Translations>(appAssetPath(`/assets/i18n/${language}.json`)).pipe(
         catchError(error => {
           // Do not cache a failed request: a later lookup may retry.
           this.dictionaries.delete(language);

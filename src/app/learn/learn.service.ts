@@ -1,3 +1,4 @@
+import { appAssetPath } from '../core/app-asset-path';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map, shareReplay } from 'rxjs';
@@ -15,7 +16,7 @@ interface PunkNode {
 
 @Injectable()
 export class LearnService {
-  private data$ = this.http.get<PunkNode[]>('/assets/data/punktraketten.json').pipe(
+  private data$ = this.http.get<PunkNode[]>(appAssetPath('/assets/data/punktraketten.json')).pipe(
     shareReplay(1)
   );
 

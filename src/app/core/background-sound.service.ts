@@ -1,3 +1,4 @@
+import { appAssetPath } from './app-asset-path';
 import { Injectable, Renderer2, RendererFactory2 } from '@angular/core';
 
 @Injectable()
@@ -14,7 +15,7 @@ export class BackgroundSoundService {
   }
 
   public play(source: string) {
-    this.audio.src = source;
+    this.audio.src = appAssetPath(source);
     this.audio.currentTime = 0;
     this.audio.play().catch(error => {
       if (error.name === "NotAllowedError") {
