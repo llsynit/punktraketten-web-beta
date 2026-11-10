@@ -34,6 +34,8 @@ jobs:
         run: node tools/check-eslint-deprecation.cjs
       - name: Verify SockJS UUID compatibility
         run: node tools/check-sockjs-uuid.cjs
+      - name: Verify glob and minimatch compatibility
+        run: node tools/check-glob-compat.cjs
       - name: Run browser tests
         run: npx --no-install ng test digitala-ovningsbocker --watch=false --browsers=ChromeHeadlessCI
       - name: Build production app
