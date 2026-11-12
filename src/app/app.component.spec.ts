@@ -84,6 +84,6 @@ describe('App', () => {
   });
 
   it('should display correct title', () => {
-    expect(component.title).toBe('Punktraketen');
+    expect(component.title).toBe('Punktraketten');
   });
 });

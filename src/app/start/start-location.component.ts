@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { RobotService } from '../core/robot/robot.service';
+import { RocketService } from '../core/rocket.service';
 
 @Component({
     selector: 'start-location',
@@ -12,8 +13,13 @@ export class StartLocationComponent implements AfterViewInit {
 
   @ViewChild('startButton') startButton: ElementRef;
 
-  constructor(private router: Router, private robotService: RobotService) {
-  }
+  private starting = false;
+
+  constructor(
+    private router: Router,
+    private robotService: RobotService,
+    private rocketService: RocketService,
+  ) {}
 
   ngAfterViewInit(): void {
     if (this.startButton) {
@@ -24,11 +30,20 @@ export class StartLocationComponent implements AfterViewInit {
   }
 
   public start() {
-    void this.router.navigateByUrl('/ovningar/rombasen').then(navigated => {
-      if (navigated) {
-        return this.robotService.startTalking('assets/audio/exxi/punktraketten-intro.mp3');
-      }
-      return false;
+    if (this.starting) {
+      return;
+    }
+
+    this.starting = true;
+    this.rocketService.launchRocket(0, () => {
+      void this.router.navigateByUrl('/ovningar/rombasen').then(navigated => {
+        if (navigated) {
+          return this.robotService.startTalking('assets/audio/exxi/punktraketten-intro.mp3');
+        }
+        return false;
+      }).finally(() => {
+        this.starting = false;
+      });
     });
   }
 }

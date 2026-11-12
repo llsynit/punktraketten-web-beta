@@ -17,7 +17,7 @@ import { TitleService } from './shared/title.service';
   standalone: false
 })
 export class AppComponent implements OnInit {
-  title = 'Punktraketen';
+  title = 'Punktraketten';
 
   constructor(
     private renderer: Renderer2,
