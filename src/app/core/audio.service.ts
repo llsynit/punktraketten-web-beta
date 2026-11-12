@@ -9,6 +9,8 @@ export class AudioService {
   private audio: HTMLAudioElement = new Audio();
   currentlyPlaying$ = new BehaviorSubject<string | null>(null);
   private _stoppedPlaying$ = new Subject<void>;
+  private readonly playbackEnded = new Subject<string>();
+  public readonly playbackEnded$ = this.playbackEnded.asObservable();
 
   private correctUrl: string = '/assets/audio/correct.mp3';
   private inCorrectUrl: string = '/assets/audio/incorrect.aac';
@@ -19,9 +21,14 @@ export class AudioService {
 
   constructor(private router: Router) {
     this.audio.onended = () => {
+      const source = this.currentlyPlaying$.value;
+      clearTimeout(this.limitedLengthTimeout);
       this.audio.pause();
       this._stoppedPlaying$.next();
       this.currentlyPlaying$.next(null);
+      if (source) {
+        this.playbackEnded.next(source);
+      }
     };
 
     this.router.events

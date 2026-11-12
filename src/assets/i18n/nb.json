@@ -45,6 +45,7 @@
   },
   "audio": {
     "listenToInstruction": "Lytt på instruksjon",
+    "stopInstruction": "Stopp instruksjonen",
     "playSound": "Spill lyd",
     "toggleInstruction": "Spill av eller stopp instruksjon"
   }

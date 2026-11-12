@@ -30,6 +30,7 @@ export class TranslationService {
     'actions.next': 'Neste',
     'actions.finish': 'Ferdig',
     'audio.listenToInstruction': 'Lytt på instruksjon',
+    'audio.stopInstruction': 'Stopp instruksjonen',
     'audio.playSound': 'Spill lyd',
     'audio.toggleInstruction': 'Spill av eller stopp instruksjon',
     'notFound.heading': 'Siden fantes ikke',

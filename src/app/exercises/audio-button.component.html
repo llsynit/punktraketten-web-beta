@@ -2,7 +2,7 @@
   <button type="button" class="btn btn-primary btn-sm btn-muted" (click)="playInstruction()">
     <span>
       <span class="fas fa-volume btn-icon" aria-hidden="true"></span>
-      {{ 'audio.listenToInstruction' | translate }}
+      {{ (instructionPlaying ? 'audio.stopInstruction' : 'audio.listenToInstruction') | translate }}
     </span>
   </button>
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { filter, take, tap } from 'rxjs';
+import { filter, switchMap, takeUntil, tap, timer } from 'rxjs';
 import { AudioService } from '../core/audio.service';
 import { DELAY_CONSTANTS } from '../core/constants/delay.constant';
 import { RobotService } from '../core/robot/robot.service';
@@ -19,7 +19,20 @@ export class AudioButtonComponent implements OnInit {
 
   constructor(private exerciseService: ExerciseService, private robotService: RobotService, private audioService: AudioService) { }
 
+  public get instructionPlaying(): boolean {
+    return !!this.audio && this.audioService.currentlyPlaying$.value === this.audio;
+  }
+
   ngOnInit(): void {
+    this.audioService.playbackEnded$.pipe(
+      filter(source => source === this.audio && !!this.sound),
+      switchMap(source => timer(DELAY_CONSTANTS.soundExercise).pipe(
+        takeUntil(this.audioService.stoppedPlaying$),
+        filter(() => source === this.audio && !!this.sound),
+      )),
+      untilDestroyed(this)
+    ).subscribe(() => this.playSound());
+
     this.exerciseService.audio$.pipe(
       tap((audio) => this.audio = audio),
       filter(() => this.exerciseService.autoplay && this.audio !== ""),
@@ -32,14 +45,12 @@ export class AudioButtonComponent implements OnInit {
   }
 
   public playInstruction(): void {
-    this.robotService.startTalking(this.audio).then(() => {
-      this.robotService.isTalking$.pipe(
-        filter((isTalking) => !isTalking),
-        take(1),
-        filter(() => !!this.sound),
-        untilDestroyed(this)
-      ).subscribe(() => setTimeout(() => this.playSound(), DELAY_CONSTANTS.soundExercise));
-    });;
+    if (this.instructionPlaying) {
+      this.audioService.pause();
+      return;
+    }
+
+    void this.robotService.startTalking(this.audio);
   }
 
   public playSound() {
