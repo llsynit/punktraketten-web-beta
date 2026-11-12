@@ -71,7 +71,7 @@ export class ContentLocationComponent implements OnInit {
         const currentUrl = this.router.url.split('?')[0].split('#')[0];
 
         if (currentUrl !== url) {
-          this.router.navigateByUrl(url);
+          this.router.navigateByUrl(url, { replaceUrl: true });
         }
       });
 
@@ -86,6 +86,15 @@ export class ContentLocationComponent implements OnInit {
           this.exercise = { ...exercise };
         }, 0);
       });
+  }
+
+  public get isGalaxySelection(): boolean {
+    return this.router.isActive('/ovningar/rombasen', {
+      paths: 'exact',
+      queryParams: 'ignored',
+      fragment: 'ignored',
+      matrixParams: 'ignored',
+    });
   }
 
   public onAnswered(isCorrect: boolean): void {

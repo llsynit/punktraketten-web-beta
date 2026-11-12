@@ -50,6 +50,7 @@
 
         <app-navigation-list
           [items]="currentItems$ | async"
+          [navigationSound]="isGalaxySelection"
           [loading]="!(synced$ | async)"
           [error]="error$ | async"
         ></app-navigation-list>

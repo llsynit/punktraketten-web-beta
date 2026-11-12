@@ -78,6 +78,12 @@ export class BackButtonComponent {
   public back() {
     const url = this.router.routerState.snapshot.url;
     const newUrl = url.slice(0, url.lastIndexOf('/'));
+    if (url.startsWith('/ovningar/') && newUrl !== '/ovningar') {
+      const target = this.store$.selectSnapshot(StudentContentQueries.parentPathUrl());
+      this.router.navigateByUrl(target);
+      return;
+    }
+
     this.router.navigate([newUrl]);
   }
 

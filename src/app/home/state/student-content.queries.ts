@@ -36,6 +36,23 @@ function findNodeByPath(tree: ContentNode[], slugs: string[]): ContentNode | nul
   return currentNode;
 }
 
+function firstExerciseChild(node: ContentNode | null): ContentNode | undefined {
+  return node?.type === 'path'
+    ? nodeChildren(node).find(child => child.type === 'exercise')
+    : undefined;
+}
+
+function backPathSlugs(tree: ContentNode[], slugs: string[]): string[] {
+  const parent = slugs.slice(0, -1);
+
+  // Paths that open an exercise automatically are not back destinations.
+  while (parent.length > 1 && nodeKey(firstExerciseChild(findNodeByPath(tree, parent)))) {
+    parent.pop();
+  }
+
+  return parent;
+}
+
 function findChildrenByPath(tree: ContentNode[], slugs: string[]): ContentNode[] {
   if (slugs.length === 0) {
     return (tree ?? []).filter(node => node.slug !== 'teststasjonen');
@@ -343,13 +360,7 @@ export class StudentContentQueries {
 
         const node = findNodeByPath(activeTree(state), slugs);
 
-        if (!node || node.type !== 'path') {
-          return null;
-        }
-
-        const firstExercise = nodeChildren(node).find(child => child.type === 'exercise');
-
-        const exerciseKey = nodeKey(firstExercise);
+        const exerciseKey = nodeKey(firstExerciseChild(node));
         return exerciseKey ? `/ovningar/${[...slugs, exerciseKey].join('/')}` : null;
       }
     );
@@ -516,10 +527,10 @@ export class StudentContentQueries {
 
   static parentPathUrl() {
     return createSelector(
-      [ROUTER_STATE_TOKEN],
-      (router: RouterStateModel | undefined): string => {
+      [STUDENT_CONTENT_STATE_TOKEN, ROUTER_STATE_TOKEN],
+      (state: StudentContentStateModel, router: RouterStateModel | undefined): string => {
         const slugs = withoutFeedbackSegment(getExercisePathSlugs(router));
-        const parent = slugs.slice(0, -1);
+        const parent = backPathSlugs(activeTree(state), slugs);
 
         return parent.length > 0
           ? `/ovningar/${parent.join('/')}`
@@ -575,7 +586,7 @@ export class StudentContentQueries {
           };
         }
 
-        const parentSlugs = slugs.slice(0, -1);
+        const parentSlugs = backPathSlugs(activeTree(state), slugs);
         const parentNode = findNodeByPath(activeTree(state), parentSlugs);
         const url = `/ovningar/${parentSlugs.join('/')}`;
 
