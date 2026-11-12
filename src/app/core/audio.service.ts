@@ -2,7 +2,10 @@ import { appAssetPath } from './app-asset-path';
 import { Injectable } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { BehaviorSubject, Subject, filter } from 'rxjs';
+import { BehaviorSubject, Subject, filter, fromEvent } from 'rxjs';
+
+export const PUNKTRAKETTEN_INTRO_AUDIO = 'assets/audio/exxi/punktraketten-intro.mp3';
+
 @UntilDestroy()
 @Injectable()
 export class AudioService {
@@ -39,6 +42,15 @@ export class AudioService {
         untilDestroyed(this)
       )
       .subscribe(() => this.pause());
+
+    fromEvent<KeyboardEvent>(document, 'keydown').pipe(
+      filter(event => event.key === 'Escape' && !event.defaultPrevented),
+      filter(() => this.currentlyPlaying$.value === PUNKTRAKETTEN_INTRO_AUDIO),
+      untilDestroyed(this)
+    ).subscribe(event => {
+      event.preventDefault();
+      this.pause();
+    });
   }
 
   async play(
