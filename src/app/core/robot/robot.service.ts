@@ -54,8 +54,8 @@ export class RobotService {
     this.audioService.missionComplete();
   }
 
-  public startTalking(source: string) {
-    return this.audioService.play(source).then(played => {
+  public startTalking(source: string, onAutoplayBlocked?: () => void) {
+    return this.audioService.play(source, undefined, onAutoplayBlocked).then(played => {
       if (played === false) {
         this.stopTalking();
         return false;

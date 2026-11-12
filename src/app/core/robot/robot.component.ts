@@ -21,6 +21,7 @@ export class RobotComponent implements OnInit {
   public failTrigger: any;
   public achievementTrigger: any;
   public talkTrigger: any;
+  private isTalking = false;
   public screenWidth: number;
   public riveInstance: any;
 
@@ -37,7 +38,10 @@ export class RobotComponent implements OnInit {
     this.robotService.correctAnswer$.pipe(untilDestroyed(this)).subscribe(() => this.showCorrectFace());
     this.robotService.incorrectAnswer$.pipe(untilDestroyed(this)).subscribe(() => this.showIncorrectFace());
     this.robotService.achievement$.pipe(untilDestroyed(this)).subscribe(() => this.showAchievementFace());
-    this.robotService.isTalking$.pipe(untilDestroyed(this)).subscribe(isTalking => this.talkTrigger.value = isTalking);
+    this.robotService.isTalking$.pipe(untilDestroyed(this)).subscribe(isTalking => {
+      this.isTalking = isTalking;
+      this.updateTalkTrigger();
+    });
   }
 
   ngOnInit(): void {
@@ -69,6 +73,13 @@ export class RobotComponent implements OnInit {
     this.failTrigger = inputs.find((i: { name: string; }) => i.name === 'wrongAnswer');
     this.achievementTrigger = inputs.find((i: { name: string; }) => i.name === 'achievement');
     this.talkTrigger = inputs.find((i: { name: string; }) => i.name === 'isTalking');
+    this.updateTalkTrigger();
+  }
+
+  private updateTalkTrigger(): void {
+    if (this.talkTrigger) {
+      this.talkTrigger.value = this.isTalking;
+    }
   }
 
   public get canvasDimension() {

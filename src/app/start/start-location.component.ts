@@ -13,6 +13,8 @@ export class StartLocationComponent implements AfterViewInit {
 
   @ViewChild('startButton') startButton: ElementRef;
 
+  private readonly introAudio = 'assets/audio/exxi/punktraketten-intro.mp3';
+  private introBlocked = false;
   private starting = false;
 
   constructor(
@@ -25,6 +27,11 @@ export class StartLocationComponent implements AfterViewInit {
     if (this.startButton) {
       setTimeout(() => {
         this.startButton.nativeElement.focus();
+        if (!this.starting) {
+          void this.robotService.startTalking(this.introAudio, () => {
+            this.introBlocked = true;
+          });
+        }
       }, 0);
     }
   }
@@ -37,10 +44,10 @@ export class StartLocationComponent implements AfterViewInit {
     this.starting = true;
     this.rocketService.launchRocket(0, () => {
       void this.router.navigateByUrl('/ovningar/rombasen').then(navigated => {
-        if (navigated) {
-          return this.robotService.startTalking('assets/audio/exxi/punktraketten-intro.mp3');
+        if (navigated && this.introBlocked) {
+          this.introBlocked = false;
+          void this.robotService.startTalking(this.introAudio);
         }
-        return false;
       }).finally(() => {
         this.starting = false;
       });

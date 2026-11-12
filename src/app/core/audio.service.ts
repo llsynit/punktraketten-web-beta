@@ -34,7 +34,11 @@ export class AudioService {
       .subscribe(() => this.pause());
   }
 
-  async play(source: string, limitedLength?: number): Promise<boolean> {
+  async play(
+    source: string,
+    limitedLength?: number,
+    onAutoplayBlocked?: () => void,
+  ): Promise<boolean> {
     this.pause();
     const playbackId = this.playbackId;
 
@@ -57,7 +61,11 @@ export class AudioService {
       return true;
     } catch (error: any) {
       if (playbackId === this.playbackId && error?.name !== 'AbortError') {
-        console.warn('Audio unavailable:', source, error?.name);
+        if (error?.name === 'NotAllowedError' && onAutoplayBlocked) {
+          onAutoplayBlocked();
+        } else {
+          console.warn('Audio unavailable:', source, error?.name);
+        }
         this.finishUnavailablePlayback(playbackId);
       }
       return false;

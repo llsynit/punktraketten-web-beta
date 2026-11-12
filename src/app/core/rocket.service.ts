@@ -45,7 +45,7 @@ export class RocketService {
   }
 
   public launchRocket(delay: number, callback: () => void) {
-    setTimeout(() => {
+    const launch = () => {
       this.bgSoundService.pause();
       this._showFlyingRocket$.next(true);
       this.audioService.launchRocket();
@@ -53,6 +53,12 @@ export class RocketService {
         callback();
         this._showFlyingRocket$.next(false);
       });
-    }, delay);
+    };
+
+    if (delay === 0) {
+      launch();
+    } else {
+      setTimeout(launch, delay);
+    }
   }
 }
