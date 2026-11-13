@@ -16,7 +16,7 @@ interface RawContentNode {
 @Injectable()
 export class ContentRepository {
   private readonly data$ = this.http
-    .get<RawContentNode[]>(appAssetPath('/assets/data/punktraketten-dev.json'))
+    .get<RawContentNode[]>(appAssetPath('/assets/data/punktraketten.json'))
     .pipe(
       map((tree) => this.normalizeTree(tree)),
       shareReplay(1)

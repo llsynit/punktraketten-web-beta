@@ -16,7 +16,7 @@ interface PunkNode {
 
 @Injectable()
 export class LearnService {
-  private data$ = this.http.get<PunkNode[]>(appAssetPath('/assets/data/punktraketten-dev.json')).pipe(
+  private data$ = this.http.get<PunkNode[]>(appAssetPath('/assets/data/punktraketten.json')).pipe(
     shareReplay(1)
   );
 
