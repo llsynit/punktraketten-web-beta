@@ -19,7 +19,7 @@ npm start -- --host 127.0.0.1 --port 4301
 
 ## Oppgaver og lyd
 
-- `src/assets/data/punktraketten-dev.json` er det aktive oppgavesettet i denne versjonen. Rombasen viser ABC-galaksen, med de fire oppdragene «lytt og skriv» på Bokstavplaneten 1–4 utelatt. Både oppgavevisningen og Teststasjonens innholdstjeneste leser denne filen.
+- `src/assets/data/punktraketten.json` er det aktive oppgavesettet i denne versjonen. Rombasen viser ABC-galaksen, med de fire oppdragene «lytt og skriv» på Bokstavplaneten 1–4 utelatt. Både oppgavevisningen og Teststasjonens innholdstjeneste leser denne filen.
 - `src/assets/data/punktraketten.json` inneholder det bredere oppgavesettet med Teststasjonen, ABC-galaksen, Matematikkgalaksen og Musikkgalaksen.
 - `src/assets/audio/exxi/` inneholder Exxis opptak. Når et opptak legges til eller får nytt navn, må den aktuelle lydreferansen bruke samme filnavn, inkludert store og små bokstaver. Prøv avspillingen i oppgaven før publisering.
 - `src/assets/i18n/nb.json` inneholder bokmålstekster for deler av grensesnittet. Oppgavetekster ligger i oppgavedataene.
