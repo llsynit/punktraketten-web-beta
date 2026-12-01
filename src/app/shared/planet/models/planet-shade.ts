@@ -1,1 +1,0 @@
-export type PlanetShade = 1 | 2;
